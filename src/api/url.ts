@@ -1,0 +1,33 @@
+export function normalizeBase(base: string): string {
+    const trimmed = base.trim().replace(/\/+$/, "");
+    return trimmed;
+}
+
+export function buildApiUrl(base: string, path: string): string {
+    const normalizedPath = path.startsWith("/") ? path : `/${path}`;
+    return `${normalizeBase(base)}${normalizedPath}`;
+}
+
+export function encodeSlug(slug: string): string {
+    return encodeURIComponent(slug);
+}
+
+export const apiPaths = {
+    health: "/health",
+    status: "/status",
+    version: "/version",
+    mapsList: "/shared/minecraft/maps/list",
+    mapYaml: (slug: string) =>
+        `/shared/minecraft/maps/${encodeSlug(slug)}/yaml`,
+    mapZip: (slug: string) =>
+        `/shared/minecraft/maps/${encodeSlug(slug)}/zip`,
+    worldsList: "/shared/minecraft/worlds/list",
+    worldYaml: (slug: string) =>
+        `/shared/minecraft/worlds/${encodeSlug(slug)}/yaml`,
+    worldZip: (slug: string) =>
+        `/shared/minecraft/worlds/${encodeSlug(slug)}/zip`,
+    serversList: "/status/minecraft/servers/list",
+    serversStatus: "/status/minecraft/servers",
+    serverStatus: (slug: string) =>
+        `/status/minecraft/servers/${encodeSlug(slug)}`,
+} as const;
