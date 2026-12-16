@@ -41,6 +41,30 @@ export function createMapCard(map: MapMeta): HTMLElement {
     ]);
 }
 
+function createCompactItem(href: string, name: string, description: string): HTMLElement {
+    const descriptionText = description || "—";
+    return h("a", { class: "catalog-item", href }, [
+        h("span", { class: "catalog-item__name", title: name }, [name]),
+        h("span", { class: "catalog-item__desc", title: descriptionText }, [descriptionText]),
+    ]);
+}
+
+export function createMapListItem(map: MapMeta): HTMLElement {
+    return createCompactItem(
+        mapHref(map.slug),
+        map.name || map.slug,
+        map.description,
+    );
+}
+
+export function createWorldListItem(world: WorldMeta): HTMLElement {
+    return createCompactItem(
+        worldHref(world.slug),
+        world.name || world.slug,
+        world.description,
+    );
+}
+
 export function createWorldCard(world: WorldMeta): HTMLElement {
     return h("article", { class: "card" }, [
         cover(world.slug, "W"),

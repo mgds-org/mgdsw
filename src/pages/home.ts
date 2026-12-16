@@ -3,18 +3,18 @@ import { createPointLogo } from "../components/pointLogo";
 import { HOME_TEXTS } from "../content/texts";
 import type { PageHandle } from "./types";
 
-function createHomeCard(
-    index: string,
-    href: string,
-    title: string,
-    description: string,
-    action: string,
-): HTMLElement {
-    return h("a", { class: "home-card", href }, [
-        h("span", { class: "home-card__index" }, [index]),
-        h("h3", { class: "home-card__title" }, [title]),
-        h("p", { class: "home-card__text" }, [description]),
-        h("span", { class: "home-card__action" }, [action]),
+function createHomeListItem(href: string, title: string): HTMLElement {
+    return h("a", { class: "catalog-item", href }, [
+        h("span", { class: "catalog-item__name" }, [title]),
+    ]);
+}
+
+function createHomeGroup(title: string, links: Array<{ href: string; label: string }>): HTMLElement {
+    return h("section", { class: "home-group" }, [
+        h("h3", { class: "home-group__title" }, [title]),
+        h("div", { class: "catalog-list" }, links.map((link) =>
+            createHomeListItem(link.href, link.label),
+        )),
     ]);
 }
 
@@ -35,28 +35,16 @@ export function createHomePage(): PageHandle {
         h("section", { class: "container home-visual" }, [pointLogo.element]),
         h("section", { class: "container home-sections" }, [
             h("h2", { class: "home-section-title" }, [HOME_TEXTS.sections]),
-            h("div", { class: "home-cards" }, [
-                createHomeCard(
-                    "01",
-                    "#/maps",
-                    HOME_TEXTS.mapsLabel,
-                    HOME_TEXTS.mapsDescription,
-                    HOME_TEXTS.mapsAction,
-                ),
-                createHomeCard(
-                    "02",
-                    "#/worlds",
-                    HOME_TEXTS.worldsLabel,
-                    HOME_TEXTS.worldsDescription,
-                    HOME_TEXTS.worldsAction,
-                ),
-                createHomeCard(
-                    "03",
-                    "#/servers",
-                    HOME_TEXTS.serversLabel,
-                    HOME_TEXTS.serversDescription,
-                    HOME_TEXTS.serversAction,
-                ),
+            h("div", { class: "home-groups" }, [
+                createHomeGroup(HOME_TEXTS.communityGroup, [
+                    { href: "#/maps", label: HOME_TEXTS.mapsLabel },
+                    { href: "#/worlds", label: HOME_TEXTS.worldsLabel },
+                    { href: "#/servers", label: HOME_TEXTS.serversLabel },
+                ]),
+                createHomeGroup(HOME_TEXTS.productsGroup, [
+                    { href: "#/product/hugging-face", label: HOME_TEXTS.huggingFaceLabel },
+                    { href: "#/product/github", label: HOME_TEXTS.githubLabel },
+                ]),
             ]),
         ]),
     ]);

@@ -1,6 +1,7 @@
 import { loadWorldsCollection } from "../api/collections";
 import type { WorldMeta } from "../api/types";
-import { createWorldCard } from "../components/cards";
+import { createWorldCard, createWorldListItem } from "../components/cards";
+import { createCatalogViewToggle } from "../components/catalog";
 import { clear, h } from "../components/dom";
 import {
     createEmptyState,
@@ -36,12 +37,16 @@ export function createWorldsPage(): PageHandle {
     });
 
     const results = h("div", { class: "catalog-results" });
+    const viewToggle = createCatalogViewToggle(() => renderResults());
 
     const element = h("div", { class: "container page" }, [
         h("h1", {}, [TEXTS.catalogWorldsTitle]),
-        h("div", { class: "search-field" }, [
-            h("label", { class: "search-field__label", for: "worlds-search" }, [TEXTS.worldSearchLabel]),
-            searchInput,
+        h("div", { class: "catalog-toolbar" }, [
+            viewToggle.element,
+            h("div", { class: "search-field" }, [
+                h("label", { class: "search-field__label", for: "worlds-search" }, [TEXTS.worldSearchLabel]),
+                searchInput,
+            ]),
         ]),
         results,
     ]);
@@ -62,7 +67,11 @@ export function createWorldsPage(): PageHandle {
             return;
         }
 
-        results.append(h("div", { class: "card-grid" }, filtered.map(createWorldCard)));
+        if (viewToggle.getView() === "compact") {
+            results.append(h("div", { class: "catalog-list" }, filtered.map(createWorldListItem)));
+        } else {
+            results.append(h("div", { class: "card-grid" }, filtered.map(createWorldCard)));
+        }
     }
 
     function load(): void {

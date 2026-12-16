@@ -1,6 +1,7 @@
 import { loadMapsCollection } from "../api/collections";
 import type { MapMeta } from "../api/types";
-import { createMapCard } from "../components/cards";
+import { createMapCard, createMapListItem } from "../components/cards";
+import { createCatalogViewToggle } from "../components/catalog";
 import { clear, h } from "../components/dom";
 import {
     createEmptyState,
@@ -37,12 +38,16 @@ export function createMapsPage(): PageHandle {
     });
 
     const results = h("div", { class: "catalog-results" });
+    const viewToggle = createCatalogViewToggle(() => renderResults());
 
     const element = h("div", { class: "container page" }, [
         h("h1", {}, [TEXTS.catalogMapsTitle]),
-        h("div", { class: "search-field" }, [
-            h("label", { class: "search-field__label", for: "maps-search" }, [TEXTS.mapSearchLabel]),
-            searchInput,
+        h("div", { class: "catalog-toolbar" }, [
+            viewToggle.element,
+            h("div", { class: "search-field" }, [
+                h("label", { class: "search-field__label", for: "maps-search" }, [TEXTS.mapSearchLabel]),
+                searchInput,
+            ]),
         ]),
         results,
     ]);
@@ -63,7 +68,11 @@ export function createMapsPage(): PageHandle {
             return;
         }
 
-        results.append(h("div", { class: "card-grid" }, filtered.map(createMapCard)));
+        if (viewToggle.getView() === "compact") {
+            results.append(h("div", { class: "catalog-list" }, filtered.map(createMapListItem)));
+        } else {
+            results.append(h("div", { class: "card-grid" }, filtered.map(createMapCard)));
+        }
     }
 
     function load(): void {
