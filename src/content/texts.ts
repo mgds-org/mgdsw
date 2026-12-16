@@ -20,24 +20,24 @@ const EN = {
         {
             label: "Community",
             group: "community",
-            href: "#/community/maps",
+            href: "/community/maps",
             children: [
                 {
                     label: "Shared",
                     children: [
-                        { label: "Minecraft Maps", href: "#/community/maps", route: "maps" },
-                        { label: "Minecraft Worlds", href: "#/community/worlds", route: "worlds" },
+                        { label: "Minecraft Maps", href: "/community/maps", route: "maps" },
+                        { label: "Minecraft Worlds", href: "/community/worlds", route: "worlds" },
                     ],
                 },
-                { label: "Servers", href: "#/servers", route: "servers" },
+                { label: "Servers", href: "/servers", route: "servers" },
             ],
         },
         {
             label: "Products",
             group: "products",
             children: [
-                { label: "Hugging Face", href: "#/product/hugging-face", route: "product-hugging-face" },
-                { label: "GitHub", href: "#/product/github", route: "product-github" },
+                { label: "Hugging Face", href: "/product/hugging-face", route: "product-hugging-face" },
+                { label: "GitHub", href: "/product/github", route: "product-github" },
             ],
         },
     ] as NavItem[],
@@ -173,24 +173,24 @@ const RU: Texts = {
         {
             label: "Сообщество",
             group: "community",
-            href: "#/community/maps",
+            href: "/community/maps",
             children: [
                 {
                     label: "Общее",
                     children: [
-                        { label: "Карты Minecraft", href: "#/community/maps", route: "maps" },
-                        { label: "Миры Minecraft", href: "#/community/worlds", route: "worlds" },
+                        { label: "Карты Minecraft", href: "/community/maps", route: "maps" },
+                        { label: "Миры Minecraft", href: "/community/worlds", route: "worlds" },
                     ],
                 },
-                { label: "Серверы", href: "#/servers", route: "servers" },
+                { label: "Серверы", href: "/servers", route: "servers" },
             ],
         },
         {
             label: "Продукты",
             group: "products",
             children: [
-                { label: "Hugging Face", href: "#/product/hugging-face", route: "product-hugging-face" },
-                { label: "GitHub", href: "#/product/github", route: "product-github" },
+                { label: "Hugging Face", href: "/product/hugging-face", route: "product-hugging-face" },
+                { label: "GitHub", href: "/product/github", route: "product-github" },
             ],
         },
     ],
@@ -324,24 +324,24 @@ const JA: Texts = {
         {
             label: "コミュニティ",
             group: "community",
-            href: "#/community/maps",
+            href: "/community/maps",
             children: [
                 {
                     label: "共有",
                     children: [
-                        { label: "Minecraftマップ", href: "#/community/maps", route: "maps" },
-                        { label: "Minecraftワールド", href: "#/community/worlds", route: "worlds" },
+                        { label: "Minecraftマップ", href: "/community/maps", route: "maps" },
+                        { label: "Minecraftワールド", href: "/community/worlds", route: "worlds" },
                     ],
                 },
-                { label: "サーバー", href: "#/servers", route: "servers" },
+                { label: "サーバー", href: "/servers", route: "servers" },
             ],
         },
         {
             label: "プロダクト",
             group: "products",
             children: [
-                { label: "Hugging Face", href: "#/product/hugging-face", route: "product-hugging-face" },
-                { label: "GitHub", href: "#/product/github", route: "product-github" },
+                { label: "Hugging Face", href: "/product/hugging-face", route: "product-hugging-face" },
+                { label: "GitHub", href: "/product/github", route: "product-github" },
             ],
         },
     ],

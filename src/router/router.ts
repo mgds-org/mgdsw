@@ -9,9 +9,8 @@ export type Route =
     | { name: "productGithub" }
     | { name: "notFound" };
 
-export function parseHash(hash: string): Route {
-    const raw = hash.startsWith("#") ? hash.slice(1) : hash;
-    const trimmed = raw.replace(/^\/+/, "").replace(/\/+$/, "");
+export function parsePath(pathname: string): Route {
+    const trimmed = pathname.replace(/^\/+/, "").replace(/\/+$/, "");
 
     if (trimmed === "") {
         return { name: "home" };
@@ -80,9 +79,9 @@ export function parseHash(hash: string): Route {
 }
 
 export function mapHref(slug: string): string {
-    return `#/community/maps/${encodeURIComponent(slug)}`;
+    return `/community/maps/${encodeURIComponent(slug)}`;
 }
 
 export function worldHref(slug: string): string {
-    return `#/community/worlds/${encodeURIComponent(slug)}`;
+    return `/community/worlds/${encodeURIComponent(slug)}`;
 }

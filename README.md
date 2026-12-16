@@ -10,10 +10,11 @@ is in English.
 - Vite + TypeScript
 - Plain DOM, no UI framework
 - Plain CSS (mobile-first, system fonts, automatic light/dark color scheme)
-- Hash routing: `#/`, `#/community/maps`, `#/community/maps/:slug`,
-  `#/community/worlds`, `#/community/worlds/:slug`, `#/servers`,
-  `#/product/hugging-face`, `#/product/github`, `#/404` (legacy `#/maps`,
-  `#/maps/:slug`, `#/worlds`, `#/worlds/:slug` are kept as aliases)
+- History API routing: `/`, `/community/maps`, `/community/maps/:slug`,
+  `/community/worlds`, `/community/worlds/:slug`, `/servers`,
+  `/product/hugging-face`, `/product/github`, `/404` (legacy `/maps`,
+  `/maps/:slug`, `/worlds`, `/worlds/:slug` are kept as aliases; old `#/...`
+  links are redirected to clean paths on load)
 - Vitest for unit tests
 - Read-only API access: only HTTP `GET` requests
 
@@ -56,8 +57,14 @@ frontend continues to request the relative `/api/v0` path. The existing
 `nginx_example_config.conf` already demonstrates the `/api/` proxy block;
 adapt `proxy_pass` to point to the real `mgdsc` upstream.
 
-Because routing is hash-based, no SPA fallback rule is required for page
-routes: the server only ever serves `index.html` for `/`.
+Routing uses the History API, so nginx must fall back to `index.html` for
+unknown paths. The `nginx_example_config.conf` contains the required rule:
+
+```nginx
+location / {
+    try_files $uri $uri/ /index.html;
+}
+```
 
 ## Single-file build
 
@@ -66,28 +73,29 @@ and CSS inlined into one HTML file and no image files. It can be opened
 directly or hosted as a standalone page. API requests still use `VITE_MGDSC_API_BASE`
 (`/api/v0` by default); when opened via `file://`, dynamic API data such as
 the footer version is unavailable and hidden, while the home page itself
-renders fully.
+renders fully. Internal navigation requires an HTTP server with the SPA
+fallback rule described above.
 
 ## Implemented pages
 
-- `#/` — home page: dot-matrix MGDS logo and community description.
+- `/` — home page: dot-matrix MGDS logo and community description.
   The footer contains GitHub and Hugging Face links and the API version.
-- `#/community/maps` (alias `#/maps`) — maps catalog with client-side search
+- `/community/maps` (alias `/maps`) — maps catalog with client-side search
   by name, authors, description, and Minecraft version.
-- `#/community/maps/:slug` (alias `#/maps/:slug`) — map details, metadata,
+- `/community/maps/:slug` (alias `/maps/:slug`) — map details, metadata,
   and download link (disabled for `preview: true` or when no archive hash is
   present).
-- `#/community/worlds` (alias `#/worlds`) — worlds catalog with client-side
+- `/community/worlds` (alias `/worlds`) — worlds catalog with client-side
   search.
-- `#/community/worlds/:slug` (alias `#/worlds/:slug`) — world details and
+- `/community/worlds/:slug` (alias `/worlds/:slug`) — world details and
   download link.
-- `#/servers` — server availability list with a refresh button.
-- `#/product/hugging-face` — Hugging Face product page: dot-network canvas,
+- `/servers` — server availability list with a refresh button.
+- `/product/hugging-face` — Hugging Face product page: dot-network canvas,
   Models and Datasets columns loaded from the public Hugging Face API.
-- `#/product/github` — GitHub product page: dot-matrix code canvas, `mgdsc`
+- `/product/github` — GitHub product page: dot-matrix code canvas, `mgdsc`
   and `mgdsw` cards, and Bots/Libraries columns loaded from the public GitHub
   API (`mgdsb_*` bots, `mgdsl_*` libraries, `mgdsb_template` excluded).
-- `#/404` and unknown routes — "Страница не найдена" page.
+- `/404` and unknown routes — "Страница не найдена" page.
 - Entity pages show "Карта не найдена" / "Мир не найден" on HTTP 404.
 - Footer shows the API version from `/version` when it is available.
 

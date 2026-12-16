@@ -26,7 +26,7 @@ function renderWorldDetails(world: WorldMeta): HTMLElement {
 
     return h("div", { class: "container page page--detail" }, [
         h("p", { class: "back-link" }, [
-            h("a", { href: "#/worlds", "aria-label": TEXTS.backToWorlds }, ["←"]),
+            h("a", { href: "/community/worlds", "aria-label": TEXTS.backToWorlds }, ["←"]),
         ]),
         h("h1", {}, [world.name || world.slug]),
         h("p", { class: "lead" }, [world.description || "—"]),
@@ -61,8 +61,8 @@ export function createWorldDetailPage(slug: string): PageHandle {
                         title: TEXTS.worldNotFoundTitle,
                         message: TEXTS.worldNotFoundText,
                         links: [
-                            { label: TEXTS.goWorlds, href: "#/worlds" },
-                            { label: TEXTS.goHome, href: "#/" },
+                            { label: TEXTS.goWorlds, href: "/community/worlds" },
+                            { label: TEXTS.goHome, href: "/" },
                         ],
                     }));
                     return;

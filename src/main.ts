@@ -4,7 +4,7 @@ import { getLanguage } from "./content/i18n";
 import { DOCUMENT_TEXTS } from "./content/texts";
 import { createFooter } from "./components/footer";
 import { createHeader, updateHeaderActive } from "./components/header";
-import { parseHash, type Route } from "./router/router";
+import { parsePath, type Route } from "./router/router";
 import { createGithubPage } from "./pages/github";
 import { createHomePage } from "./pages/home";
 import { createHuggingFacePage } from "./pages/huggingFace";
@@ -66,7 +66,7 @@ function resolvePage(route: Route): PageHandle {
 }
 
 function renderRoute(): void {
-    const route = parseHash(window.location.hash);
+    const route = parsePath(window.location.pathname);
     updateHeaderActive(header, route);
 
     if (currentPage?.destroy) {
@@ -79,5 +79,40 @@ function renderRoute(): void {
     window.scrollTo(0, 0);
 }
 
-window.addEventListener("hashchange", renderRoute);
+function isAppHref(pathname: string): boolean {
+    return !pathname.startsWith("/api/");
+}
+
+function handleDocumentClick(event: MouseEvent): void {
+    if (event.defaultPrevented || event.button !== 0) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const anchor = target.closest<HTMLAnchorElement>("a[href]");
+    if (!anchor) return;
+    if (anchor.target && anchor.target !== "_self") return;
+    if (anchor.hasAttribute("download")) return;
+
+    const url = new URL(anchor.href, window.location.href);
+    if (url.origin !== window.location.origin) return;
+    if (!isAppHref(url.pathname)) return;
+
+    event.preventDefault();
+    const next = `${url.pathname}${url.search}${url.hash}`;
+    const current = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+    if (next === current) return;
+    window.history.pushState(null, "", next);
+    renderRoute();
+}
+
+function normalizeLegacyHash(): void {
+    if (!window.location.hash.startsWith("#/")) return;
+    const legacyPath = window.location.hash.slice(1);
+    window.history.replaceState(null, "", legacyPath);
+}
+
+normalizeLegacyHash();
+window.addEventListener("popstate", renderRoute);
+document.addEventListener("click", handleDocumentClick);
 renderRoute();

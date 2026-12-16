@@ -72,7 +72,7 @@ function fillMenuPanel(panel: HTMLElement, items: NavItemShape[]): void {
 export function createHeader(): HTMLElement {
     const currentLanguage = getLanguage();
 
-    const brand = h("a", { class: "brand", href: "#/", "aria-label": HEADER_TEXTS.brandLabel }, [
+    const brand = h("a", { class: "brand", href: "/", "aria-label": HEADER_TEXTS.brandLabel }, [
         h("span", { class: "brand__name" }, ["MGDS"]),
     ]);
 

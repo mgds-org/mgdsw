@@ -26,7 +26,7 @@ src/
   content/
     texts.ts        Static Russian UI strings and status labels
   router/
-    router.ts       Hash route parsing and entity href builders
+    router.ts       Path route parsing and entity href builders
   components/
     dom.ts          Safe DOM creation helpers (textContent / createTextNode)
     header.ts       Header and active navigation state
@@ -52,8 +52,10 @@ Components and pages never call `fetch` directly; they use functions from
 
 1. `main.ts` mounts the persistent header, `<main id="main-content">`, and
    footer once.
-2. On initial load and on every `hashchange`, `parseHash(location.hash)`
-   returns a typed `Route`.
+2. On initial load and on `popstate`/internal link clicks,
+   `parsePath(location.pathname)` returns a typed `Route`. Internal clicks use
+   `history.pushState`; legacy `#/...` URLs are rewritten to clean paths on
+   load via `replaceState`.
 3. The router resolves the matching page factory from `src/pages/*`. A page
    returns `{ element, destroy? }`.
 4. The previous page's `destroy()` is called, then `<main>` is replaced with
@@ -104,14 +106,17 @@ failed request resets its promise so a later retry can succeed. Anonymous
 GitHub API requests are limited to 60 per hour per IP, so the GitHub page keeps
 its static profile/repository cards visible even when the dynamic list fails.
 
-## Why hash routing
+## Why path routing
 
-The site is deployed as static files behind nginx without a required SPA
-fallback configuration. Hash routes (`#/maps/:slug`) are resolved entirely in
-the browser, so the server only ever serves `index.html` at `/`. Slugs are
-encoded with `encodeURIComponent` when building links and decoded per path
-segment during parsing; malformed encodings and unknown paths resolve to the
-404 route.
+The site uses clean History API paths (`/community/maps/:slug`) so search
+engines can index individual pages and URLs stay readable. Because routes are
+resolved in the browser, nginx must serve `index.html` as a fallback for
+unknown paths; `nginx_example_config.conf` uses
+`try_files $uri $uri/ /index.html;` for this. Static assets that exist are
+served directly. Slugs are encoded with `encodeURIComponent` when building
+links and decoded per path segment during parsing; malformed encodings and
+unknown paths resolve to the 404 route. Old `#/...` links are rewritten to
+their clean path equivalents on load.
 
 ## Adding a page or endpoint
 

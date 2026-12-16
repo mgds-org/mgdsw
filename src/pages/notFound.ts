@@ -10,8 +10,8 @@ export interface NotFoundOptions {
 
 export function createNotFoundContent(options: NotFoundOptions): HTMLElement {
     const links = options.links ?? [
-        { label: TEXTS.goHome, href: "#/" },
-        { label: TEXTS.goMaps, href: "#/maps" },
+        { label: TEXTS.goHome, href: "/" },
+        { label: TEXTS.goMaps, href: "/community/maps" },
     ];
 
     return h("div", { class: "container page" }, [

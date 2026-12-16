@@ -34,7 +34,7 @@ function renderMapDetails(map: MapMeta): HTMLElement {
 
     return h("div", { class: "container page page--detail" }, [
         h("p", { class: "back-link" }, [
-            h("a", { href: "#/maps", "aria-label": TEXTS.backToMaps }, ["←"]),
+            h("a", { href: "/community/maps", "aria-label": TEXTS.backToMaps }, ["←"]),
         ]),
         h("h1", {}, [map.name || map.slug]),
         h("p", { class: "lead" }, [map.description || "—"]),
@@ -72,8 +72,8 @@ export function createMapDetailPage(slug: string): PageHandle {
                         title: TEXTS.mapNotFoundTitle,
                         message: TEXTS.mapNotFoundText,
                         links: [
-                            { label: TEXTS.goMaps, href: "#/maps" },
-                            { label: TEXTS.goHome, href: "#/" },
+                            { label: TEXTS.goMaps, href: "/community/maps" },
+                            { label: TEXTS.goHome, href: "/" },
                         ],
                     }));
                     return;

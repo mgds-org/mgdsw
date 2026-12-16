@@ -28,8 +28,8 @@ export function createHomePage(): PageHandle {
             h("h2", { class: "home-title" }, [HOME_TEXTS.title]),
             h("p", { class: "home-intro__description" }, [HOME_TEXTS.description]),
             h("div", { class: "home-actions" }, [
-                h("a", { class: "button", href: "#/maps" }, [HOME_TEXTS.mapsAction]),
-                h("a", { class: "button button--secondary", href: "#/worlds" }, [HOME_TEXTS.worldsAction]),
+                h("a", { class: "button", href: "/community/maps" }, [HOME_TEXTS.mapsAction]),
+                h("a", { class: "button button--secondary", href: "/community/worlds" }, [HOME_TEXTS.worldsAction]),
             ]),
         ]),
         h("section", { class: "container home-visual" }, [pointLogo.element]),
@@ -37,13 +37,13 @@ export function createHomePage(): PageHandle {
             h("h2", { class: "home-section-title" }, [HOME_TEXTS.sections]),
             h("div", { class: "home-groups" }, [
                 createHomeGroup(HOME_TEXTS.communityGroup, [
-                    { href: "#/maps", label: HOME_TEXTS.mapsLabel },
-                    { href: "#/worlds", label: HOME_TEXTS.worldsLabel },
-                    { href: "#/servers", label: HOME_TEXTS.serversLabel },
+                    { href: "/community/maps", label: HOME_TEXTS.mapsLabel },
+                    { href: "/community/worlds", label: HOME_TEXTS.worldsLabel },
+                    { href: "/servers", label: HOME_TEXTS.serversLabel },
                 ]),
                 createHomeGroup(HOME_TEXTS.productsGroup, [
-                    { href: "#/product/hugging-face", label: HOME_TEXTS.huggingFaceLabel },
-                    { href: "#/product/github", label: HOME_TEXTS.githubLabel },
+                    { href: "/product/hugging-face", label: HOME_TEXTS.huggingFaceLabel },
+                    { href: "/product/github", label: HOME_TEXTS.githubLabel },
                 ]),
             ]),
         ]),
