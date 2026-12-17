@@ -1,7 +1,7 @@
 # mgdsw Guidelines
 
 This directory contains the MGDS static web client (Vite + TypeScript, plain
-DOM, plain CSS, hash routing). The UI is in Russian; documentation is in
+DOM, plain CSS, hash routing). The UI is localized; documentation is in
 English.
 
 ## Commands
@@ -26,8 +26,9 @@ Run from `mgdsw/`:
 - Do not use `innerHTML` for API data; use `textContent` or helpers from
   `src/components/dom.ts`.
 - Encode slugs with `encodeURIComponent` in API paths and `#/maps/...` links.
-- Interface text is Russian, without emoji. Static UI strings live in
-  `src/content/texts.ts`.
+- Interface text is localized, without emoji. Static UI strings live in
+  `src/content/texts.ts`. English is the source of truth: whenever text changes,
+  update all supported languages to match its meaning.
 - Keep the existing black-and-white, light/dark automatic visual style and
   mobile-first layout (from 360 px).
 - Do not modify `mgdsc`, nginx, or server configuration from this project.

@@ -21,6 +21,31 @@ function createHomeGroup(title: string, links: Array<{ href: string; label: stri
 export function createHomePage(): PageHandle {
     const pointLogo = createPointLogo();
 
+    const exploreButton = h("button", { class: "home-explore", type: "button" }, [
+        HOME_TEXTS.exploreAction,
+        h("span", { "aria-hidden": "true" }, ["↓"]),
+    ]);
+    const sections = h("section", { class: "container home-sections" }, [
+        h("h2", { class: "home-section-title" }, [HOME_TEXTS.sections]),
+        h("div", { class: "home-groups" }, [
+            createHomeGroup(HOME_TEXTS.communityGroup, [
+                { href: "/community/maps", label: HOME_TEXTS.mapsLabel },
+                { href: "/community/worlds", label: HOME_TEXTS.worldsLabel },
+                { href: "/servers", label: HOME_TEXTS.serversLabel },
+            ]),
+            createHomeGroup(HOME_TEXTS.productsGroup, [
+                { href: "/product/hugging-face", label: HOME_TEXTS.huggingFaceLabel },
+                { href: "/product/github", label: HOME_TEXTS.githubLabel },
+            ]),
+        ]),
+    ]);
+    exploreButton.addEventListener("click", () => {
+        const headerHeight = document.querySelector(".site-header")?.getBoundingClientRect().height ?? 0;
+        const top = window.scrollY + sections.getBoundingClientRect().top - headerHeight - 16;
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.scrollTo({ top, behavior: reduceMotion ? "instant" : "smooth" });
+    });
+
     const element = h("div", { class: "page page--home" }, [
         h("h1", { class: "visually-hidden" }, ["MGDS"]),
         h("section", { class: "container home-hero" }, [
@@ -28,25 +53,11 @@ export function createHomePage(): PageHandle {
             h("h2", { class: "home-title" }, [HOME_TEXTS.title]),
             h("p", { class: "home-intro__description" }, [HOME_TEXTS.description]),
             h("div", { class: "home-actions" }, [
-                h("a", { class: "button", href: "/community/maps" }, [HOME_TEXTS.mapsAction]),
-                h("a", { class: "button button--secondary", href: "/community/worlds" }, [HOME_TEXTS.worldsAction]),
+                exploreButton,
             ]),
         ]),
         h("section", { class: "container home-visual" }, [pointLogo.element]),
-        h("section", { class: "container home-sections" }, [
-            h("h2", { class: "home-section-title" }, [HOME_TEXTS.sections]),
-            h("div", { class: "home-groups" }, [
-                createHomeGroup(HOME_TEXTS.communityGroup, [
-                    { href: "/community/maps", label: HOME_TEXTS.mapsLabel },
-                    { href: "/community/worlds", label: HOME_TEXTS.worldsLabel },
-                    { href: "/servers", label: HOME_TEXTS.serversLabel },
-                ]),
-                createHomeGroup(HOME_TEXTS.productsGroup, [
-                    { href: "/product/hugging-face", label: HOME_TEXTS.huggingFaceLabel },
-                    { href: "/product/github", label: HOME_TEXTS.githubLabel },
-                ]),
-            ]),
-        ]),
+        sections,
     ]);
 
     return {
