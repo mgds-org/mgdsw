@@ -1,0 +1,58 @@
+/* Paste into the profile's Custom CSS editor after itch.io enables access. */
+#wrapper .custom-mgds {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 48px 0;
+    color: #111111;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.6;
+}
+
+#wrapper .custom-mgds .custom-eyebrow,
+#wrapper .custom-mgds .custom-label {
+    color: #5c5c5a;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+#wrapper .custom-mgds .custom-title {
+    margin: 16px 0;
+    font-size: clamp(36px, 7vw, 64px);
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+}
+
+#wrapper .custom-mgds .custom-lead {
+    max-width: 590px;
+    color: #5c5c5a;
+    font-size: 18px;
+}
+
+#wrapper .custom-mgds .custom-section {
+    margin-top: 64px;
+    padding: 24px 0;
+    border-top: 1px solid #dcdcda;
+    border-bottom: 1px solid #dcdcda;
+}
+
+#wrapper .custom-mgds .custom-heading {
+    margin: 12px 0;
+    font-size: 28px;
+    line-height: 1.2;
+}
+
+#wrapper .custom-mgds .custom-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    margin-top: 28px;
+}
+
+#wrapper .custom-mgds .custom-links a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
