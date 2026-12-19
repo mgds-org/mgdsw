@@ -35,7 +35,7 @@ src/
     states.ts       Loading, empty, and error-with-retry states
     pointLogo.ts    Canvas dot-matrix MGDS logo (decorative home hero)
     neuralField.ts  Canvas dot-and-line neural network (Hugging Face page)
-    codeDots.ts     Canvas dot-matrix Rust code sample (GitHub page)
+    codeSample.ts   Rust code sample card (GitHub page)
   pages/
     home.ts, maps.ts, mapDetail.ts, worlds.ts, worldDetail.ts,
     servers.ts, huggingFace.ts, github.ts, notFound.ts, types.ts

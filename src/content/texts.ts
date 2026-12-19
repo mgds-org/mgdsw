@@ -103,7 +103,7 @@ const EN = {
         librariesLead: "Reusable Rust crates and shared components.",
         botsEmpty: "No public bots yet.",
         librariesEmpty: "No public libraries yet.",
-        codeLabel: "Rust code sample rendered as a dot matrix",
+        codeLabel: "Rust code sample",
     },
     footerMission: {
         title: "Our Mission",
@@ -255,7 +255,7 @@ const RU: Texts = {
         librariesLead: "Переиспользуемые Rust-крейты и общие компоненты.",
         botsEmpty: "Публичных ботов пока нет.",
         librariesEmpty: "Публичных библиотек пока нет.",
-        codeLabel: "Пример кода на Rust, собранный из точек",
+        codeLabel: "Пример кода на Rust",
     },
     footerMission: {
         title: "Наша миссия",
@@ -405,7 +405,7 @@ const JA: Texts = {
         librariesLead: "再利用可能なRustクレートと共通コンポーネント。",
         botsEmpty: "公開されているボットはまだありません。",
         librariesEmpty: "公開されているライブラリはまだありません。",
-        codeLabel: "点のマトリクスで描かれたRustのコードサンプル",
+        codeLabel: "Rustのコードサンプル",
     },
     footerMission: {
         title: "私たちの使命",

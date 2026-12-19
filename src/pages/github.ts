@@ -1,5 +1,5 @@
 import { fetchOrgReposCached, groupRepos, type GitHubRepo } from "../api/github";
-import { createCodeDots } from "../components/codeDots";
+import { createCodeSample } from "../components/codeSample";
 import { clear, externalLink, h } from "../components/dom";
 import {
     createEmptyState,
@@ -53,7 +53,7 @@ function renderRepoList(container: HTMLElement, repos: GitHubRepo[], emptyMessag
 
 export function createGithubPage(): PageHandle {
     let active = true;
-    const codeDots = createCodeDots(GITHUB_TEXTS.codeLabel);
+    const codeSample = createCodeSample(GITHUB_TEXTS.codeLabel);
 
     const status = h("div", { class: "product-status" });
     const botsList = h("div", { class: "product-list" });
@@ -101,7 +101,7 @@ export function createGithubPage(): PageHandle {
                 externalLink(GITHUB_TEXTS.orgAction, GITHUB_ORG_URL, "button button--secondary"),
             ]),
         ]),
-        h("section", { class: "container product-visual-wrap" }, [codeDots.element]),
+        h("section", { class: "container product-visual-wrap" }, [codeSample.element]),
         h("section", { class: "container product-core" }, [
             h("h2", { class: "product-section-title" }, [GITHUB_TEXTS.coreTitle]),
             h("div", { class: "product-core-grid" }, [
@@ -129,7 +129,7 @@ export function createGithubPage(): PageHandle {
         element,
         destroy: () => {
             active = false;
-            codeDots.destroy();
+            codeSample.destroy();
         },
     };
 }
