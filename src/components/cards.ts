@@ -1,10 +1,12 @@
+import { mapPreviewUrl, worldPreviewUrl } from "../api/client";
+import { createPreviewImage } from "./preview";
 import { FIELD_LABELS } from "../content/texts";
 import type { MapMeta, WorldMeta } from "../api/types";
 import { mapHref, worldHref } from "../router/router";
 import { h } from "./dom";
 import { serverStatusLabel } from "../content/texts";
 
-function cover(slug: string, mark: string): HTMLElement {
+function cover(slug: string, mark: string, url: string): HTMLElement {
     let hash = 0;
     for (const char of slug) hash = (Math.imul(hash, 31) + char.charCodeAt(0)) | 0;
     return h("div", {
@@ -12,6 +14,7 @@ function cover(slug: string, mark: string): HTMLElement {
         "aria-hidden": "true",
     }, [
         h("span", { class: "card__cover-mark" }, [mark]),
+        createPreviewImage(url, "card__cover-image"),
     ]);
 }
 
@@ -28,7 +31,7 @@ export function createMapCard(map: MapMeta): HTMLElement {
         : "—";
 
     return h("article", { class: "card" }, [
-        cover(map.slug, "M"),
+        cover(map.slug, "M", mapPreviewUrl(map.slug)),
         h("h2", { class: "card__title" }, [
             h("a", { href: mapHref(map.slug) }, [map.name || map.slug]),
         ]),
@@ -67,7 +70,7 @@ export function createWorldListItem(world: WorldMeta): HTMLElement {
 
 export function createWorldCard(world: WorldMeta): HTMLElement {
     return h("article", { class: "card" }, [
-        cover(world.slug, "W"),
+        cover(world.slug, "W", worldPreviewUrl(world.slug)),
         h("h2", { class: "card__title" }, [
             h("a", { href: worldHref(world.slug) }, [world.name || world.slug]),
         ]),

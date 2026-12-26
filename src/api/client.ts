@@ -17,6 +17,14 @@ function get<T>(path: string): Promise<T> {
     return getJson<T>(buildApiUrl(API_BASE, path));
 }
 
+export function mapPreviewUrl(slug: string): string {
+    return buildApiUrl(API_BASE, apiPaths.mapPreview(slug));
+}
+
+export function worldPreviewUrl(slug: string): string {
+    return buildApiUrl(API_BASE, apiPaths.worldPreview(slug));
+}
+
 export function mapZipUrl(slug: string): string {
     return buildApiUrl(API_BASE, apiPaths.mapZip(slug));
 }

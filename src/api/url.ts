@@ -19,11 +19,15 @@ export const apiPaths = {
     mapsList: "/shared/minecraft/maps/list",
     mapYaml: (slug: string) =>
         `/shared/minecraft/maps/${encodeSlug(slug)}/yaml`,
+    mapPreview: (slug: string) =>
+        `/shared/minecraft/maps/${encodeSlug(slug)}/preview`,
     mapZip: (slug: string) =>
         `/shared/minecraft/maps/${encodeSlug(slug)}/zip`,
     worldsList: "/shared/minecraft/worlds/list",
     worldYaml: (slug: string) =>
         `/shared/minecraft/worlds/${encodeSlug(slug)}/yaml`,
+    worldPreview: (slug: string) =>
+        `/shared/minecraft/worlds/${encodeSlug(slug)}/preview`,
     worldZip: (slug: string) =>
         `/shared/minecraft/worlds/${encodeSlug(slug)}/zip`,
     serversList: "/status/minecraft/servers/list",

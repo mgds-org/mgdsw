@@ -1,7 +1,8 @@
-import { fetchWorld, worldZipUrl } from "../api/client";
+import { fetchWorld, worldPreviewUrl, worldZipUrl } from "../api/client";
 import { ApiError } from "../api/errors";
 import type { WorldMeta } from "../api/types";
 import { createMetaRow } from "../components/cards";
+import { createPreviewImage } from "../components/preview";
 import { clear, h } from "../components/dom";
 import { createErrorState, createLoadingState } from "../components/states";
 import { FIELD_LABELS, TEXTS } from "../content/texts";
@@ -30,6 +31,7 @@ function renderWorldDetails(world: WorldMeta): HTMLElement {
         ]),
         h("h1", {}, [world.name || world.slug]),
         h("p", { class: "lead" }, [world.description || "—"]),
+        createPreviewImage(worldPreviewUrl(world.slug), "detail-preview"),
         h("dl", { class: "meta-list" }, [
             createMetaRow(FIELD_LABELS.minecraftVersion, world.minecraft_version || "—"),
             createMetaRow(FIELD_LABELS.releaseDate, world.release_date || "—"),

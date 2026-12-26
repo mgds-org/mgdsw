@@ -1,7 +1,8 @@
-import { fetchMap, mapZipUrl } from "../api/client";
+import { fetchMap, mapPreviewUrl, mapZipUrl } from "../api/client";
 import { ApiError } from "../api/errors";
 import type { MapMeta } from "../api/types";
 import { createMetaRow } from "../components/cards";
+import { createPreviewImage } from "../components/preview";
 import { clear, h } from "../components/dom";
 import { createErrorState, createLoadingState } from "../components/states";
 import { FIELD_LABELS, TEXTS } from "../content/texts";
@@ -38,6 +39,7 @@ function renderMapDetails(map: MapMeta): HTMLElement {
         ]),
         h("h1", {}, [map.name || map.slug]),
         h("p", { class: "lead" }, [map.description || "—"]),
+        createPreviewImage(mapPreviewUrl(map.slug), "detail-preview"),
         h("dl", { class: "meta-list" }, [
             createMetaRow(FIELD_LABELS.authors, authors),
             createMetaRow(FIELD_LABELS.license, map.license || "—"),
