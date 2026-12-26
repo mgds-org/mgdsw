@@ -1,8 +1,7 @@
 import { fetchWorld, worldPreviewUrl, worldZipUrl } from "../api/client";
 import { ApiError } from "../api/errors";
 import type { WorldMeta } from "../api/types";
-import { createMetaRow } from "../components/cards";
-import { createPreviewImage } from "../components/preview";
+import { createDetailCover, createMetaRow } from "../components/cards";
 import { clear, h } from "../components/dom";
 import { createErrorState, createLoadingState } from "../components/states";
 import { FIELD_LABELS, TEXTS } from "../content/texts";
@@ -27,17 +26,39 @@ function renderWorldDetails(world: WorldMeta): HTMLElement {
 
     return h("div", { class: "container page page--detail" }, [
         h("p", { class: "back-link" }, [
-            h("a", { href: "/community/worlds", "aria-label": TEXTS.backToWorlds }, ["←"]),
+            h("a", { href: "/community/worlds" }, [
+                h("span", { class: "back-link__arrow", "aria-hidden": "true" }, ["←"]),
+                TEXTS.backToWorlds,
+            ]),
         ]),
-        h("h1", {}, [world.name || world.slug]),
-        h("p", { class: "lead" }, [world.description || "—"]),
-        createPreviewImage(worldPreviewUrl(world.slug), "detail-preview"),
-        h("dl", { class: "meta-list" }, [
-            createMetaRow(FIELD_LABELS.minecraftVersion, world.minecraft_version || "—"),
-            createMetaRow(FIELD_LABELS.releaseDate, world.release_date || "—"),
-            createMetaRow(FIELD_LABELS.sha256, world.zip_sha256 || "—"),
+        h("header", { class: "detail-header" }, [
+            h("p", { class: "detail-header__eyebrow" }, [TEXTS.worldEyebrow]),
+            h("h1", {}, [world.name || world.slug]),
+            h("p", { class: "lead detail-lead" }, [world.description || "—"]),
         ]),
-        downloadBlock,
+        h("div", { class: "detail-layout" }, [
+            h("div", { class: "detail-main" }, [
+                createDetailCover(world.slug, "W", worldPreviewUrl(world.slug)),
+                h("section", { class: "detail-section" }, [
+                    h("h2", { class: "detail-section__title" }, [TEXTS.detailsTitle]),
+                    h("dl", { class: "meta-list" }, [
+                        createMetaRow(FIELD_LABELS.minecraftVersion, world.minecraft_version || "—"),
+                        createMetaRow(FIELD_LABELS.releaseDate, world.release_date || "—"),
+                        createMetaRow(
+                            FIELD_LABELS.sha256,
+                            world.zip_sha256 || "—",
+                            "meta-row--wide meta-row--mono",
+                        ),
+                    ]),
+                ]),
+            ]),
+            h("aside", { class: "detail-sidebar" }, [
+                h("div", { class: "download-card" }, [
+                    h("h2", { class: "download-card__title" }, [TEXTS.archiveTitle]),
+                    downloadBlock,
+                ]),
+            ]),
+        ]),
     ]);
 }
 

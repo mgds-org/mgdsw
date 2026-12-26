@@ -129,6 +129,17 @@ const EN = {
         backToWorlds: "Back to worlds",
         catalogMapsTitle: "Maps",
         catalogWorldsTitle: "Worlds",
+        catalogEyebrow: "Community archive",
+        mapsLead: "Community-made Minecraft maps to download and play together.",
+        worldsLead: "Shared Minecraft worlds you can download and explore.",
+        mapsCount: (n: number) => `${n} ${n === 1 ? "map" : "maps"}`,
+        worldsCount: (n: number) => `${n} ${n === 1 ? "world" : "worlds"}`,
+        searchResults: (shown: number, total: number) => `Showing ${shown} of ${total}`,
+        clearSearch: "Clear search",
+        mapEyebrow: "Minecraft map",
+        worldEyebrow: "Minecraft world",
+        detailsTitle: "Details",
+        archiveTitle: "Archive",
         serversTitle: "Servers",
         mapSearchLabel: "Search maps",
         mapSearchPlaceholder: "Name, author, description, or Minecraft version",
@@ -166,6 +177,14 @@ const EN = {
 };
 
 type Texts = typeof EN;
+
+function pluralRu(value: number, one: string, few: string, many: string): string {
+    const mod10 = value % 10;
+    const mod100 = value % 100;
+    if (mod10 === 1 && mod100 !== 11) return one;
+    if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return few;
+    return many;
+}
 
 const RU: Texts = {
     nav: [
@@ -281,6 +300,17 @@ const RU: Texts = {
         backToWorlds: "К списку миров",
         catalogMapsTitle: "Карты",
         catalogWorldsTitle: "Миры",
+        catalogEyebrow: "Архив сообщества",
+        mapsLead: "Карты Minecraft от сообщества — скачивайте и играйте вместе.",
+        worldsLead: "Общие миры Minecraft, которые можно скачать и исследовать.",
+        mapsCount: (n: number) => `${n} ${pluralRu(n, "карта", "карты", "карт")}`,
+        worldsCount: (n: number) => `${n} ${pluralRu(n, "мир", "мира", "миров")}`,
+        searchResults: (shown: number, total: number) => `Показано ${shown} из ${total}`,
+        clearSearch: "Очистить поиск",
+        mapEyebrow: "Карта Minecraft",
+        worldEyebrow: "Мир Minecraft",
+        detailsTitle: "Подробности",
+        archiveTitle: "Архив",
         serversTitle: "Серверы",
         mapSearchLabel: "Поиск по картам",
         mapSearchPlaceholder: "Название, автор, описание или версия Minecraft",
@@ -431,6 +461,17 @@ const JA: Texts = {
         backToWorlds: "ワールド一覧に戻る",
         catalogMapsTitle: "マップ",
         catalogWorldsTitle: "ワールド",
+        catalogEyebrow: "コミュニティアーカイブ",
+        mapsLead: "コミュニティ制作のMinecraftマップをダウンロードして一緒に遊べます。",
+        worldsLead: "ダウンロードして探索できる共有Minecraftワールド。",
+        mapsCount: (n: number) => `マップ ${n}件`,
+        worldsCount: (n: number) => `ワールド ${n}件`,
+        searchResults: (shown: number, total: number) => `${total}件中 ${shown}件を表示`,
+        clearSearch: "検索をクリア",
+        mapEyebrow: "Minecraft マップ",
+        worldEyebrow: "Minecraft ワールド",
+        detailsTitle: "詳細",
+        archiveTitle: "アーカイブ",
         serversTitle: "サーバー",
         mapSearchLabel: "マップを検索",
         mapSearchPlaceholder: "名前、作者、説明、またはMinecraftバージョン",
