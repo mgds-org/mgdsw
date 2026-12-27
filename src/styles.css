@@ -9,6 +9,7 @@
     --subtle: #868684;
     --accent-blue: #2563eb;
     --accent-green: #0f8a5f;
+    --accent-yellow: #c98a00;
     --border: #dcdcda;
     --hairline: #e6e6e4;
 
@@ -34,6 +35,7 @@
         --subtle: #7f7f7d;
         --accent-blue: #7aa2ff;
         --accent-green: #4fd1a1;
+        --accent-yellow: #f2c14e;
         --border: #2f2f2f;
         --hairline: #242424;
         --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
@@ -647,13 +649,12 @@ a {
     border-radius: var(--radius-lg);
     color: inherit;
     text-decoration: none;
-    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .home-card:hover,
 .home-card:focus-visible {
     border-color: var(--fg);
-    transform: translateY(-4px);
     box-shadow: var(--shadow);
 }
 
@@ -698,11 +699,6 @@ a {
 
 .home-card__action::after {
     content: "→";
-    transition: transform 0.2s ease;
-}
-
-.home-card:hover .home-card__action::after {
-    transform: translateX(4px);
 }
 
 /* Buttons */
@@ -1065,17 +1061,11 @@ a {
     border-bottom: 1px solid var(--border);
     color: inherit;
     text-decoration: none;
-    transition:
-        padding-left 0.2s ease,
-        padding-right 0.2s ease,
-        background-color 0.2s ease,
-        border-color 0.2s ease;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .catalog-entry:hover,
 .catalog-entry:focus-visible {
-    padding-left: 1.1rem;
-    padding-right: 1rem;
     background: var(--surface);
     border-color: var(--fg);
 }
@@ -1146,14 +1136,12 @@ a {
 .catalog-entry__arrow {
     grid-area: arrow;
     color: var(--subtle);
-    font-size: 0.95rem;
-    transition: transform 0.2s ease, color 0.2s ease;
+    transition: color 0.2s ease;
 }
 
 .catalog-entry:hover .catalog-entry__arrow,
 .catalog-entry:focus-visible .catalog-entry__arrow {
     color: var(--fg);
-    transform: translateX(4px);
 }
 
 .catalog-skeleton--list {
@@ -1271,12 +1259,12 @@ a {
     border-bottom: 1px solid var(--border);
     color: inherit;
     text-decoration: none;
-    transition: padding-left 0.2s ease, border-color 0.2s ease;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .catalog-item:hover,
 .catalog-item:focus-visible {
-    padding-left: 0.75rem;
+    background: var(--surface);
     border-color: var(--fg);
 }
 
@@ -1323,13 +1311,12 @@ a {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
-    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .card:hover,
 .card:focus-within {
     border-color: var(--fg);
-    transform: translateY(-4px);
     box-shadow: var(--shadow);
 }
 
@@ -1451,7 +1438,7 @@ a {
     letter-spacing: -0.04em;
     color: var(--subtle);
     opacity: 0.7;
-    transition: transform 0.4s ease, opacity 0.2s ease;
+    transition: opacity 0.2s ease;
 }
 
 .cover__image {
@@ -1489,17 +1476,8 @@ a {
 }
 
 .card:hover .cover__mark {
-    transform: translateY(-3px) scale(1.03);
     color: var(--fg);
     opacity: 0.85;
-}
-
-.card__cover .cover__image {
-    transition: transform 0.5s ease;
-}
-
-.card:hover .card__cover .cover__image {
-    transform: scale(1.035);
 }
 
 .catalog-entry__thumb .cover__mark {
@@ -2087,19 +2065,17 @@ a {
     right: 0.25rem;
     color: var(--subtle);
     font-size: 0.9rem;
-    transition: transform 0.2s ease, color 0.2s ease;
+    transition: color 0.2s ease;
 }
 
 .product-item:hover,
 .product-item:focus-visible {
-    padding-left: 0.5rem;
     border-color: var(--fg);
 }
 
 .product-item:hover::after,
 .product-item:focus-visible::after {
     color: var(--fg);
-    transform: translate(2px, -2px);
 }
 
 .product-item__name {
@@ -2427,17 +2403,11 @@ a {
     border-bottom: 1px solid var(--border);
     color: inherit;
     text-decoration: none;
-    transition:
-        padding-left 0.2s ease,
-        padding-right 0.2s ease,
-        background-color 0.2s ease,
-        border-color 0.2s ease;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .instruction-entry:hover,
 .instruction-entry:focus-visible {
-    padding-left: 1.1rem;
-    padding-right: 1rem;
     background: var(--surface);
     border-color: var(--fg);
 }
@@ -2510,14 +2480,12 @@ a {
 .instruction-entry__arrow {
     grid-area: arrow;
     color: var(--subtle);
-    font-size: 0.95rem;
-    transition: transform 0.2s ease, color 0.2s ease;
+    transition: color 0.2s ease;
 }
 
 .instruction-entry:hover .instruction-entry__arrow,
 .instruction-entry:focus-visible .instruction-entry__arrow {
     color: var(--fg);
-    transform: translateX(4px);
 }
 
 .instruction-detail {

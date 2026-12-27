@@ -13,6 +13,14 @@ const SPRING = 0.055;
 const DAMP = 0.9;
 const REPEL_RADIUS = 130;
 const REPEL_FORCE = 46;
+const FLASH_MAX_RATIO = 0.2;
+const FLASH_MIN_GAP = 3;
+const FLASH_MAX_GAP = 8;
+const FLASH_MIN_DURATION = 0.3;
+const FLASH_MAX_DURATION = 0.9;
+
+const randomRange = (min: number, max: number): number =>
+    min + Math.random() * (max - min);
 
 export function createPointLogo(): ComponentHandle {
     const canvas = h("canvas", {
@@ -48,6 +56,13 @@ export function createPointLogo(): ComponentHandle {
     let clock = 0;
     let lastT = 0;
     let ink = "#000000";
+    let flashColors = ["#0f8a5f", "#2563eb", "#c98a00"];
+    let flashColor = new Uint8Array(0);
+    let flashPhase = new Float32Array(0);
+    let flashSpeed = new Float32Array(0);
+    let flashUntil = new Float32Array(0);
+    let nextFlashAt = new Float32Array(0);
+    let activeFlashes = 0;
     const pointer = { x: -1e4, y: -1e4, on: false };
     const fine = matchMedia("(pointer: fine)");
 
@@ -66,9 +81,36 @@ export function createPointLogo(): ComponentHandle {
     canvas.addEventListener("pointerleave", onPointerLeave);
 
     function readInk(): void {
-        ink = getComputedStyle(document.documentElement)
-            .getPropertyValue("--fg")
-            .trim() || "#000000";
+        const styles = getComputedStyle(document.documentElement);
+        ink = styles.getPropertyValue("--fg").trim() || "#000000";
+        flashColors = [
+            styles.getPropertyValue("--accent-green").trim() || "#0f8a5f",
+            styles.getPropertyValue("--accent-blue").trim() || "#2563eb",
+            styles.getPropertyValue("--accent-yellow").trim() || "#c98a00",
+        ];
+    }
+
+    function updateFlashes(): void {
+        const maxLit = Math.floor(n * FLASH_MAX_RATIO);
+        for (let i = 0; i < n; i++) {
+            if (flashUntil[i] && clock >= flashUntil[i]) {
+                flashUntil[i] = 0;
+                activeFlashes--;
+            }
+            if (
+                !flashUntil[i] &&
+                clock >= nextFlashAt[i] &&
+                activeFlashes < maxLit
+            ) {
+                const end = clock + randomRange(FLASH_MIN_DURATION, FLASH_MAX_DURATION);
+                flashUntil[i] = end;
+                nextFlashAt[i] = end + randomRange(FLASH_MIN_GAP, FLASH_MAX_GAP);
+                flashColor[i] = 1 + Math.floor(Math.random() * flashColors.length);
+                flashPhase[i] = Math.random() * Math.PI * 2;
+                flashSpeed[i] = randomRange(8, 18);
+                activeFlashes++;
+            }
+        }
     }
 
     readInk();
@@ -195,6 +237,15 @@ export function createPointLogo(): ComponentHandle {
         intro = still.matches ? 1 : 0;
         clock = 0;
         lastT = 0;
+        flashColor = new Uint8Array(n);
+        flashPhase = new Float32Array(n);
+        flashSpeed = new Float32Array(n);
+        flashUntil = new Float32Array(n);
+        nextFlashAt = new Float32Array(n);
+        activeFlashes = 0;
+        for (let i = 0; i < n; i++) {
+            nextFlashAt[i] = randomRange(0.3, 6.5);
+        }
         schedule();
     }
 
@@ -209,6 +260,24 @@ export function createPointLogo(): ComponentHandle {
             ctx!.globalAlpha = BUCKETS[bucket[i]] * twinkle;
             const s = sz[i];
             ctx!.fillRect(px[i] - s / 2, py[i] - s / 2, s, s);
+        }
+
+        if (!still.matches) {
+            let currentColor = "";
+            for (let i = 0; i < n; i++) {
+                if (!flashUntil[i] || clock >= flashUntil[i]) continue;
+                if (Math.sin(clock * flashSpeed[i] + flashPhase[i]) <= 0.1) continue;
+                const color = flashColors[flashColor[i] - 1];
+                if (!color) continue;
+                if (color !== currentColor) {
+                    ctx!.fillStyle = color;
+                    currentColor = color;
+                }
+                ctx!.globalAlpha = 1;
+                const s = sz[i];
+                ctx!.fillRect(px[i] - s / 2, py[i] - s / 2, s, s);
+            }
+            if (currentColor) ctx!.fillStyle = ink;
         }
 
         ctx!.globalAlpha = 1;
@@ -232,6 +301,8 @@ export function createPointLogo(): ComponentHandle {
         const dt = lastT ? Math.min(0.05, (now - lastT) / 1000) : 0;
         lastT = now;
         clock += dt;
+
+        updateFlashes();
 
         if (intro < 1) {
             intro = Math.min(1, intro + 0.012);
