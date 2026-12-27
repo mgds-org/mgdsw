@@ -8,6 +8,8 @@ import { parsePath, type Route } from "./router/router";
 import { createGithubPage } from "./pages/github";
 import { createHomePage } from "./pages/home";
 import { createHuggingFacePage } from "./pages/huggingFace";
+import { createInstructionDetailPage } from "./pages/instructionDetail";
+import { createInstructionsPage } from "./pages/instructions";
 import { createMapDetailPage } from "./pages/mapDetail";
 import { createMapsPage } from "./pages/maps";
 import { createNotFoundPage } from "./pages/notFound";
@@ -54,6 +56,10 @@ function resolvePage(route: Route): PageHandle {
             return createWorldsPage();
         case "world":
             return createWorldDetailPage(route.slug);
+        case "instructions":
+            return createInstructionsPage();
+        case "instruction":
+            return createInstructionDetailPage(route.slug);
         case "servers":
             return createServersPage();
         case "productHuggingFace":

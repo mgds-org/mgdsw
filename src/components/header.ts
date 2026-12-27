@@ -193,15 +193,12 @@ export function createHeader(): HTMLElement {
 }
 
 export function updateHeaderActive(header: HTMLElement, route: Route): void {
-    const activeRoute = route.name === "map"
-        ? "maps"
-        : route.name === "world"
-            ? "worlds"
-            : route.name === "productHuggingFace"
-                ? "product-hugging-face"
-                : route.name === "productGithub"
-                    ? "product-github"
-                    : route.name;
+    let activeRoute: string = route.name;
+    if (route.name === "map") activeRoute = "maps";
+    if (route.name === "world") activeRoute = "worlds";
+    if (route.name === "instruction") activeRoute = "instructions";
+    if (route.name === "productHuggingFace") activeRoute = "product-hugging-face";
+    if (route.name === "productGithub") activeRoute = "product-github";
 
     const links = header.querySelectorAll<HTMLAnchorElement>(".site-nav a[data-route]");
     for (const link of links) {
@@ -216,7 +213,10 @@ export function updateHeaderActive(header: HTMLElement, route: Route): void {
     for (const group of groups) {
         const key = group.dataset.navGroup;
         const isActive = key === "community"
-            ? activeRoute === "maps" || activeRoute === "worlds" || activeRoute === "servers"
+            ? activeRoute === "maps" ||
+                activeRoute === "worlds" ||
+                activeRoute === "instructions" ||
+                activeRoute === "servers"
             : key === "products"
                 ? activeRoute.startsWith("product-")
                 : false;

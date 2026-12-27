@@ -11,10 +11,11 @@ is in English.
 - Plain DOM, no UI framework
 - Plain CSS (mobile-first, system fonts, automatic light/dark color scheme)
 - History API routing: `/`, `/community/maps`, `/community/maps/:slug`,
-  `/community/worlds`, `/community/worlds/:slug`, `/servers`,
-  `/product/hugging-face`, `/product/github`, `/404` (legacy `/maps`,
-  `/maps/:slug`, `/worlds`, `/worlds/:slug` are kept as aliases; old `#/...`
-  links are redirected to clean paths on load)
+  `/community/worlds`, `/community/worlds/:slug`, `/community/instructions`,
+  `/community/instructions/:slug`, `/servers`, `/product/hugging-face`,
+  `/product/github`, `/404` (legacy `/maps`, `/maps/:slug`, `/worlds`,
+  `/worlds/:slug`, `/instructions`, `/instructions/:slug` are kept as aliases;
+  old `#/...` links are redirected to clean paths on load)
 - Vitest for unit tests
 - Read-only API access: only HTTP `GET` requests
 
@@ -89,12 +90,18 @@ fallback rule described above.
   search.
 - `/community/worlds/:slug` (alias `/worlds/:slug`) — world details and
   download link.
+- `/community/instructions` (alias `/instructions`) — instructions catalog
+  with client-side search over names, authors, descriptions, tags, and dates.
+- `/community/instructions/:slug` (alias `/instructions/:slug`) — instruction
+  metadata and safely rendered Markdown body. Missing metadata or Markdown
+  shows the not-found view.
 - `/servers` — server availability list with a refresh button.
 - `/product/hugging-face` — Hugging Face product page: dot-network canvas,
   Models and Datasets columns loaded from the public Hugging Face API.
-- `/product/github` — GitHub product page: dot-matrix code canvas, `mgdsc`
-  and `mgdsw` cards, and Bots/Libraries columns loaded from the public GitHub
-  API (`mgdsb_*` bots, `mgdsl_*` libraries, `mgdsb_template` excluded).
+- `/product/github` — GitHub product page: paired mgdsc (Rust) and mgdsw
+  (TypeScript) code windows, `mgdsc` and `mgdsw` cards, and Bots/Libraries
+  columns loaded from the public GitHub API (`mgdsb_*` bots, `mgdsl_*`
+  libraries, `mgdsb_template` excluded).
 - `/404` and unknown routes — "Страница не найдена" page.
 - Entity pages show "Карта не найдена" / "Мир не найден" on HTTP 404.
 - Footer shows the API version from `/version` when it is available.
@@ -113,7 +120,7 @@ profile links visible.
 The first version intentionally omits features that have no public API support:
 
 - modpacks / builds and news;
-- member social links, guides, and instructions;
+- member social links and guides;
 - map/world screenshots and player counts;
 - server addresses, Minecraft versions, whitelists, and server builds;
 - Discord roles and role selection;

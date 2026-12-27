@@ -4,6 +4,8 @@ export type Route =
     | { name: "map"; slug: string }
     | { name: "worlds" }
     | { name: "world"; slug: string }
+    | { name: "instructions" }
+    | { name: "instruction"; slug: string }
     | { name: "servers" }
     | { name: "productHuggingFace" }
     | { name: "productGithub" }
@@ -33,6 +35,8 @@ export function parsePath(pathname: string): Route {
                 return { name: "maps" };
             case "worlds":
                 return { name: "worlds" };
+            case "instructions":
+                return { name: "instructions" };
             case "servers":
                 return { name: "servers" };
             case "404":
@@ -52,9 +56,13 @@ export function parsePath(pathname: string): Route {
         if (section === "worlds") {
             return { name: "world", slug };
         }
+        if (section === "instructions") {
+            return { name: "instruction", slug };
+        }
         if (section === "community") {
             if (slug === "maps") return { name: "maps" };
             if (slug === "worlds") return { name: "worlds" };
+            if (slug === "instructions") return { name: "instructions" };
             if (slug === "servers") return { name: "servers" };
         }
         if (section === "product") {
@@ -72,6 +80,9 @@ export function parsePath(pathname: string): Route {
             if (section === "worlds") {
                 return { name: "world", slug };
             }
+            if (section === "instructions") {
+                return { name: "instruction", slug };
+            }
         }
     }
 
@@ -84,4 +95,8 @@ export function mapHref(slug: string): string {
 
 export function worldHref(slug: string): string {
     return `/community/worlds/${encodeURIComponent(slug)}`;
+}
+
+export function instructionHref(slug: string): string {
+    return `/community/instructions/${encodeURIComponent(slug)}`;
 }

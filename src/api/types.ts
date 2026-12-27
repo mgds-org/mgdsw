@@ -20,6 +20,19 @@ export interface WorldMeta {
     zip_sha256: string;
 }
 
+export interface InstructionMeta {
+    slug: string;
+    name: string;
+    authors: string[];
+    description: string;
+    create_date: string;
+    tags: string[];
+}
+
+export interface InstructionMarkdownResponse {
+    markdown: string;
+}
+
 export interface ServersListResponse {
     servers: string[];
 }

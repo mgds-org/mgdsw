@@ -4,6 +4,8 @@ import { mapParseError } from "./errors";
 import { apiPaths, buildApiUrl } from "./url";
 import type {
     HealthResponse,
+    InstructionMarkdownResponse,
+    InstructionMeta,
     MapMeta,
     ServersListResponse,
     ServersStatusResponse,
@@ -79,6 +81,30 @@ export async function fetchWorld(slug: string): Promise<WorldMeta> {
         throw mapParseError(new Error("world metadata is malformed"));
     }
     return data;
+}
+
+export async function fetchInstructionsList(): Promise<string[]> {
+    const data = await get<unknown>(apiPaths.instructionsList);
+    if (!Array.isArray(data) || !data.every((item) => typeof item === "string")) {
+        throw mapParseError(new Error("instructions list must be an array of strings"));
+    }
+    return data;
+}
+
+export async function fetchInstruction(slug: string): Promise<InstructionMeta> {
+    const data = await get<InstructionMeta>(apiPaths.instructionYaml(slug));
+    if (!data || typeof data !== "object" || typeof data.slug !== "string") {
+        throw mapParseError(new Error("instruction metadata is malformed"));
+    }
+    return data;
+}
+
+export async function fetchInstructionMarkdown(slug: string): Promise<string> {
+    const data = await get<InstructionMarkdownResponse>(apiPaths.instructionMarkdown(slug));
+    if (!data || typeof data !== "object" || typeof data.markdown !== "string") {
+        throw mapParseError(new Error("instruction markdown is malformed"));
+    }
+    return data.markdown;
 }
 
 export async function fetchServersList(): Promise<string[]> {

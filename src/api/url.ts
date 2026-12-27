@@ -30,6 +30,11 @@ export const apiPaths = {
         `/shared/minecraft/worlds/${encodeSlug(slug)}/preview`,
     worldZip: (slug: string) =>
         `/shared/minecraft/worlds/${encodeSlug(slug)}/zip`,
+    instructionsList: "/shared/instructions/list",
+    instructionYaml: (slug: string) =>
+        `/shared/instructions/${encodeSlug(slug)}/yaml`,
+    instructionMarkdown: (slug: string) =>
+        `/shared/instructions/${encodeSlug(slug)}/markdown`,
     serversList: "/status/minecraft/servers/list",
     serversStatus: "/status/minecraft/servers",
     serverStatus: (slug: string) =>

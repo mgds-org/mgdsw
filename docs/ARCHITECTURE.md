@@ -24,7 +24,7 @@ src/
   config/
     site.ts         API base, Discord URL, catalog limits
   content/
-    texts.ts        Static Russian UI strings and status labels
+    texts.ts        Localized UI strings (English, Russian, Japanese) and status labels
   router/
     router.ts       Path route parsing and entity href builders
   components/
@@ -33,12 +33,14 @@ src/
     footer.ts       Footer with API version
     cards.ts        Map/world cards, metadata rows, status badge
     states.ts       Loading, empty, and error-with-retry states
+    markdown.ts     Safe Markdown-to-DOM renderer and link sanitizer
     pointLogo.ts    Canvas dot-matrix MGDS logo (decorative home hero)
     neuralField.ts  Canvas dot-and-line neural network (Hugging Face page)
-    codeSample.ts   Rust code sample card (GitHub page)
+    codeSample.ts   Paired MGDS code windows: mgdsc in Rust, mgdsw in TypeScript (GitHub page)
   pages/
     home.ts, maps.ts, mapDetail.ts, worlds.ts, worldDetail.ts,
-    servers.ts, huggingFace.ts, github.ts, notFound.ts, types.ts
+    instructions.ts, instructionDetail.ts, servers.ts, huggingFace.ts,
+    github.ts, notFound.ts, types.ts
   utils/
     sort.ts         release_date descending sorting
   main.ts           App shell and hash route rendering
@@ -75,6 +77,11 @@ Collection pages load the slug list first, then request each entity's
 metadata with `Promise.allSettled`. If one metadata request fails, the other
 entities are still shown and a notice reports the failed count. If the slug
 list request itself fails, the page shows an error state with a retry button.
+The instructions catalog uses `/shared/instructions/list` and each slug's
+`/shared/instructions/{slug}/yaml`. Instruction detail pages fetch metadata
+and `/shared/instructions/{slug}/markdown`, then render the Markdown body as
+DOM nodes without `innerHTML`; links are restricted to safe web, mail, and
+relative targets.
 
 ## Error handling
 
