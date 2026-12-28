@@ -44,9 +44,9 @@ Copy `.env.example` to `.env` and adjust if needed.
 
 ## Development API proxy
 
-The public API at `https://mgdsc.serbekun.com` does not send CORS headers, so
+The public API at `https://maxgds.org` does not send CORS headers, so
 the browser cannot call it directly from another origin. In development, Vite
-forwards `/api/v0` to `https://mgdsc.serbekun.com` while preserving the path
+forwards `/api/v0` to `https://maxgds.org` while preserving the path
 (see `vite.config.ts`). The frontend always requests the relative
 `VITE_MGDSC_API_BASE` (`/api/v0` by default), never the public host directly.
 

@@ -1,32 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
-        <loc>https://mgdsw.serbekun.com/</loc>
+        <loc>https://maxgds.org/</loc>
         <changefreq>weekly</changefreq>
         <priority>1.0</priority>
     </url>
     <url>
-        <loc>https://mgdsw.serbekun.com/community/maps</loc>
+        <loc>https://maxgds.org/community/maps</loc>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://mgdsw.serbekun.com/community/worlds</loc>
+        <loc>https://maxgds.org/community/worlds</loc>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://mgdsw.serbekun.com/servers</loc>
+        <loc>https://maxgds.org/servers</loc>
         <changefreq>daily</changefreq>
         <priority>0.6</priority>
     </url>
     <url>
-        <loc>https://mgdsw.serbekun.com/product/hugging-face</loc>
+        <loc>https://maxgds.org/product/hugging-face</loc>
         <changefreq>monthly</changefreq>
         <priority>0.6</priority>
     </url>
     <url>
-        <loc>https://mgdsw.serbekun.com/product/github</loc>
+        <loc>https://maxgds.org/product/github</loc>
         <changefreq>monthly</changefreq>
         <priority>0.6</priority>
     </url>

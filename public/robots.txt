@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mgdsw.serbekun.com/sitemap.xml
+Sitemap: https://maxgds.org/sitemap.xml

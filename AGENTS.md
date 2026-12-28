@@ -10,7 +10,7 @@ Run from `mgdsw/`:
 
 - `npm install` — install dev dependencies
 - `npm run dev` — start Vite dev server (proxies `/api/v0` to
-  `https://mgdsc.serbekun.com`)
+  `https://maxgds.org`)
 - `npm run build` — production build into `dist/`
 - `npm run typecheck` — TypeScript check (`tsc --noEmit`)
 - `npm test` — run Vitest unit tests
