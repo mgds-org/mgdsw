@@ -331,6 +331,15 @@ a {
     margin-left: 0.5rem;
 }
 
+.site-header__inner > .language-menu .language-menu__dropdown {
+    left: auto;
+    right: 0;
+}
+
+.site-header__inner > .language-menu .language-menu__panel {
+    max-width: calc(100vw - 2rem);
+}
+
 /* Footer */
 
 .site-main {
