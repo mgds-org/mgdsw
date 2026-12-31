@@ -1,8 +1,8 @@
 # MGDS Web
 
 mgdsw is the static web client for the MGDS community platform. It reads public
-data from the `mgdsc` HTTP API: Minecraft maps, Minecraft worlds, and Minecraft
-server availability. The interface is in Russian, while project documentation
+data from the `mgdsc` HTTP API: Minecraft maps, Minecraft worlds, Minecraft
+screenshots, and Minecraft server availability. The interface is in Russian, while project documentation
 is in English.
 
 ## Stack
@@ -11,11 +11,12 @@ is in English.
 - Plain DOM, no UI framework
 - Plain CSS (mobile-first, system fonts, automatic light/dark color scheme)
 - History API routing: `/`, `/community/maps`, `/community/maps/:slug`,
-  `/community/worlds`, `/community/worlds/:slug`, `/community/instructions`,
-  `/community/instructions/:slug`, `/servers`, `/product/hugging-face`,
-  `/product/github`, `/404` (legacy `/maps`, `/maps/:slug`, `/worlds`,
-  `/worlds/:slug`, `/instructions`, `/instructions/:slug` are kept as aliases;
-  old `#/...` links are redirected to clean paths on load)
+  `/community/worlds`, `/community/worlds/:slug`, `/community/screenshots`,
+  `/community/instructions`, `/community/instructions/:slug`, `/servers`,
+  `/product/hugging-face`, `/product/github`, `/404` (legacy `/maps`,
+  `/maps/:slug`, `/worlds`, `/worlds/:slug`, `/screenshots`, `/instructions`,
+  `/instructions/:slug` are kept as aliases; old `#/...` links are redirected
+  to clean paths on load)
 - Vitest for unit tests
 - Read-only API access: only HTTP `GET` requests
 
@@ -90,6 +91,9 @@ fallback rule described above.
   search.
 - `/community/worlds/:slug` (alias `/worlds/:slug`) — world details and
   download link.
+- `/community/screenshots` (alias `/screenshots`) — Minecraft screenshots
+  gallery with client-side search by name, slug, and tags. Each card opens the
+  full-size PNG; missing images fall back to a placeholder.
 - `/community/instructions` (alias `/instructions`) — instructions catalog
   with client-side search over names, authors, descriptions, tags, and dates.
 - `/community/instructions/:slug` (alias `/instructions/:slug`) — instruction
@@ -121,7 +125,7 @@ The first version intentionally omits features that have no public API support:
 
 - modpacks / builds and news;
 - member social links and guides;
-- map/world screenshots and player counts;
+- player counts;
 - server addresses, Minecraft versions, whitelists, and server builds;
 - Discord roles and role selection;
 - authentication, registration, comments, likes, uploads, moderation, admin;

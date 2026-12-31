@@ -7,6 +7,7 @@ import type {
     InstructionMarkdownResponse,
     InstructionMeta,
     MapMeta,
+    ScreenshotMeta,
     ServersListResponse,
     ServersStatusResponse,
     ServerStatus,
@@ -25,6 +26,10 @@ export function mapPreviewUrl(slug: string): string {
 
 export function worldPreviewUrl(slug: string): string {
     return buildApiUrl(API_BASE, apiPaths.worldPreview(slug));
+}
+
+export function screenshotPngUrl(slug: string): string {
+    return buildApiUrl(API_BASE, apiPaths.screenshotPng(slug));
 }
 
 export function mapZipUrl(slug: string): string {
@@ -63,6 +68,22 @@ export async function fetchMap(slug: string): Promise<MapMeta> {
     const data = await get<MapMeta>(apiPaths.mapYaml(slug));
     if (!data || typeof data !== "object" || typeof data.slug !== "string") {
         throw mapParseError(new Error("map metadata is malformed"));
+    }
+    return data;
+}
+
+export async function fetchScreenshotsList(): Promise<string[]> {
+    const data = await get<unknown>(apiPaths.screenshotsList);
+    if (!Array.isArray(data) || !data.every((item) => typeof item === "string")) {
+        throw mapParseError(new Error("screenshots list must be an array of strings"));
+    }
+    return data;
+}
+
+export async function fetchScreenshot(slug: string): Promise<ScreenshotMeta> {
+    const data = await get<ScreenshotMeta>(apiPaths.screenshotYaml(slug));
+    if (!data || typeof data !== "object" || typeof data.slug !== "string") {
+        throw mapParseError(new Error("screenshot metadata is malformed"));
     }
     return data;
 }

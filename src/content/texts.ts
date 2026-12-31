@@ -27,6 +27,7 @@ const EN = {
                     children: [
                         { label: "Minecraft Maps", href: "/community/maps", route: "maps" },
                         { label: "Minecraft Worlds", href: "/community/worlds", route: "worlds" },
+                        { label: "Minecraft Screenshots", href: "/community/screenshots", route: "screenshots" },
                         { label: "Instructions", href: "/community/instructions", route: "instructions" },
                     ],
                 },
@@ -50,7 +51,7 @@ const EN = {
     document: {
         skipToContent: "Skip to content",
         description:
-            "Community website of the Maxim Games Discord Server: maps, worlds, Minecraft server status, AI models, and open-source projects.",
+            "Community website of the Maxim Games Discord Server: maps, worlds, screenshots, Minecraft server status, AI models, and open-source projects.",
     },
     home: {
         description:
@@ -60,6 +61,7 @@ const EN = {
         sections: "Explore",
         mapsLabel: "Maps",
         worldsLabel: "Worlds",
+        screenshotsLabel: "Screenshots",
         instructionsLabel: "Instructions",
         serversLabel: "Servers",
         mapsDescription: "Community maps and adventures for Minecraft.",
@@ -178,6 +180,14 @@ const EN = {
         goInstructions: "Go to instructions",
         partialMaps: (n: number) => `Failed to load some maps: ${n}.`,
         partialWorlds: (n: number) => `Failed to load some worlds: ${n}.`,
+        catalogScreenshotsTitle: "Screenshots",
+        screenshotsLead: "Minecraft screenshots shared by the community.",
+        screenshotsCount: (n: number) => `${n} ${n === 1 ? "screenshot" : "screenshots"}`,
+        emptyScreenshots: "No published screenshots yet.",
+        screenshotSearchLabel: "Search screenshots",
+        screenshotSearchPlaceholder: "Name, tag, or slug",
+        partialScreenshots: (n: number) => `Failed to load some screenshots: ${n}.`,
+        screenshotOpen: "Open full size",
     },
     fields: {
         authors: "Authors",
@@ -214,6 +224,7 @@ const RU: Texts = {
                     children: [
                         { label: "Карты Minecraft", href: "/community/maps", route: "maps" },
                         { label: "Миры Minecraft", href: "/community/worlds", route: "worlds" },
+                        { label: "Скриншоты Minecraft", href: "/community/screenshots", route: "screenshots" },
                         { label: "Инструкции", href: "/community/instructions", route: "instructions" },
                     ],
                 },
@@ -237,7 +248,7 @@ const RU: Texts = {
     document: {
         skipToContent: "Перейти к содержимому",
         description:
-            "Сайт сообщества Maxim Games Discord Server: карты, миры, статус Minecraft-серверов, ИИ-модели и открытые проекты.",
+            "Сайт сообщества Maxim Games Discord Server: карты, миры, скриншоты, статус Minecraft-серверов, ИИ-модели и открытые проекты.",
     },
     home: {
         description:
@@ -247,6 +258,7 @@ const RU: Texts = {
         sections: "Разделы",
         mapsLabel: "Карты",
         worldsLabel: "Миры",
+        screenshotsLabel: "Скриншоты",
         instructionsLabel: "Инструкции",
         serversLabel: "Серверы",
         mapsDescription: "Карты сообщества и приключения для Minecraft.",
@@ -365,6 +377,14 @@ const RU: Texts = {
         goInstructions: "Перейти к инструкциям",
         partialMaps: (n: number) => `Не удалось загрузить часть карт: ${n}.`,
         partialWorlds: (n: number) => `Не удалось загрузить часть миров: ${n}.`,
+        catalogScreenshotsTitle: "Скриншоты",
+        screenshotsLead: "Скриншоты Minecraft от сообщества.",
+        screenshotsCount: (n: number) => `${n} ${pluralRu(n, "скриншот", "скриншота", "скриншотов")}`,
+        emptyScreenshots: "Опубликованных скриншотов пока нет.",
+        screenshotSearchLabel: "Поиск по скриншотам",
+        screenshotSearchPlaceholder: "Название, тег или slug",
+        partialScreenshots: (n: number) => `Не удалось загрузить часть скриншотов: ${n}.`,
+        screenshotOpen: "Открыть в полном размере",
     },
     fields: {
         authors: "Авторы",
@@ -391,6 +411,7 @@ const JA: Texts = {
                     children: [
                         { label: "Minecraftマップ", href: "/community/maps", route: "maps" },
                         { label: "Minecraftワールド", href: "/community/worlds", route: "worlds" },
+                        { label: "Minecraftスクリーンショット", href: "/community/screenshots", route: "screenshots" },
                         { label: "インストラクション", href: "/community/instructions", route: "instructions" },
                     ],
                 },
@@ -414,7 +435,7 @@ const JA: Texts = {
     document: {
         skipToContent: "コンテンツへスキップ",
         description:
-            "Maxim Games Discord Serverのコミュニティサイト：マップ、ワールド、Minecraftサーバーの状態、AIモデル、オープンソースプロジェクト。",
+            "Maxim Games Discord Serverのコミュニティサイト：マップ、ワールド、スクリーンショット、Minecraftサーバーの状態、AIモデル、オープンソースプロジェクト。",
     },
     home: {
         description:
@@ -424,6 +445,7 @@ const JA: Texts = {
         sections: "コンテンツ",
         mapsLabel: "マップ",
         worldsLabel: "ワールド",
+        screenshotsLabel: "スクリーンショット",
         instructionsLabel: "インストラクション",
         serversLabel: "サーバー",
         mapsDescription: "Minecraftのコミュニティマップと冒険。",
@@ -542,6 +564,14 @@ const JA: Texts = {
         goInstructions: "インストラクション一覧へ",
         partialMaps: (n: number) => `一部のマップを読み込めませんでした：${n}件。`,
         partialWorlds: (n: number) => `一部のワールドを読み込めませんでした：${n}件。`,
+        catalogScreenshotsTitle: "スクリーンショット",
+        screenshotsLead: "コミュニティで共有されたMinecraftのスクリーンショット。",
+        screenshotsCount: (n: number) => `スクリーンショット ${n}件`,
+        emptyScreenshots: "公開されているスクリーンショットはまだありません。",
+        screenshotSearchLabel: "スクリーンショットを検索",
+        screenshotSearchPlaceholder: "名前、タグ、またはスラッグ",
+        partialScreenshots: (n: number) => `一部のスクリーンショットを読み込めませんでした：${n}件。`,
+        screenshotOpen: "原寸で開く",
     },
     fields: {
         authors: "作者",

@@ -215,6 +215,7 @@ export function updateHeaderActive(header: HTMLElement, route: Route): void {
         const isActive = key === "community"
             ? activeRoute === "maps" ||
                 activeRoute === "worlds" ||
+                activeRoute === "screenshots" ||
                 activeRoute === "instructions" ||
                 activeRoute === "servers"
             : key === "products"

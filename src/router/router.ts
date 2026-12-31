@@ -4,6 +4,7 @@ export type Route =
     | { name: "map"; slug: string }
     | { name: "worlds" }
     | { name: "world"; slug: string }
+    | { name: "screenshots" }
     | { name: "instructions" }
     | { name: "instruction"; slug: string }
     | { name: "servers" }
@@ -35,6 +36,8 @@ export function parsePath(pathname: string): Route {
                 return { name: "maps" };
             case "worlds":
                 return { name: "worlds" };
+            case "screenshots":
+                return { name: "screenshots" };
             case "instructions":
                 return { name: "instructions" };
             case "servers":
@@ -62,6 +65,7 @@ export function parsePath(pathname: string): Route {
         if (section === "community") {
             if (slug === "maps") return { name: "maps" };
             if (slug === "worlds") return { name: "worlds" };
+            if (slug === "screenshots") return { name: "screenshots" };
             if (slug === "instructions") return { name: "instructions" };
             if (slug === "servers") return { name: "servers" };
         }

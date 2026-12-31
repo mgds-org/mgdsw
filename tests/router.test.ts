@@ -8,6 +8,7 @@ describe("path routing", () => {
         expect(parsePath("/maps")).toEqual({ name: "maps" });
         expect(parsePath("/maps/")).toEqual({ name: "maps" });
         expect(parsePath("/worlds")).toEqual({ name: "worlds" });
+        expect(parsePath("/screenshots")).toEqual({ name: "screenshots" });
         expect(parsePath("/instructions")).toEqual({ name: "instructions" });
         expect(parsePath("/servers")).toEqual({ name: "servers" });
         expect(parsePath("/404")).toEqual({ name: "notFound" });
@@ -16,6 +17,7 @@ describe("path routing", () => {
     it("parses community and product routes", () => {
         expect(parsePath("/community/maps")).toEqual({ name: "maps" });
         expect(parsePath("/community/worlds")).toEqual({ name: "worlds" });
+        expect(parsePath("/community/screenshots")).toEqual({ name: "screenshots" });
         expect(parsePath("/community/instructions")).toEqual({ name: "instructions" });
         expect(parsePath("/community/servers")).toEqual({ name: "servers" });
         expect(parsePath("/community/maps/example-map")).toEqual({

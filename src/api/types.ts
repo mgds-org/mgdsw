@@ -11,6 +11,12 @@ export interface MapMeta {
     zip_sha256: string;
 }
 
+export interface ScreenshotMeta {
+    slug: string;
+    name: string;
+    tags: string[];
+}
+
 export interface WorldMeta {
     slug: string;
     name: string;

@@ -29,6 +29,16 @@ describe("API URL building", () => {
         expect(apiPaths.worldZip(slug)).toBe(
             "/shared/minecraft/worlds/map%20%23%E9%9B%AA/zip",
         );
+        expect(apiPaths.screenshotYaml(slug)).toBe(
+            "/shared/minecraft/screenshots/map%20%23%E9%9B%AA/yaml",
+        );
+        expect(apiPaths.screenshotPng(slug)).toBe(
+            "/shared/minecraft/screenshots/map%20%23%E9%9B%AA/png",
+        );
+    });
+
+    it("exposes the screenshots list path", () => {
+        expect(apiPaths.screenshotsList).toBe("/shared/minecraft/screenshots/list");
     });
 
     it("builds full download URLs with encoded slugs", () => {

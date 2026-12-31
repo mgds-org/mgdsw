@@ -31,6 +31,7 @@ export function createHomePage(): PageHandle {
             createHomeGroup(HOME_TEXTS.communityGroup, [
                 { href: "/community/maps", label: HOME_TEXTS.mapsLabel },
                 { href: "/community/worlds", label: HOME_TEXTS.worldsLabel },
+                { href: "/community/screenshots", label: HOME_TEXTS.screenshotsLabel },
                 { href: "/community/instructions", label: HOME_TEXTS.instructionsLabel },
                 { href: "/servers", label: HOME_TEXTS.serversLabel },
             ]),

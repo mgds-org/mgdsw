@@ -39,8 +39,8 @@ src/
     codeSample.ts   Paired MGDS code windows: mgdsc in Rust, mgdsw in TypeScript (GitHub page)
   pages/
     home.ts, maps.ts, mapDetail.ts, worlds.ts, worldDetail.ts,
-    instructions.ts, instructionDetail.ts, servers.ts, huggingFace.ts,
-    github.ts, notFound.ts, types.ts
+    screenshots.ts, instructions.ts, instructionDetail.ts, servers.ts,
+    huggingFace.ts, github.ts, notFound.ts, types.ts
   utils/
     sort.ts         release_date descending sorting
   main.ts           App shell and hash route rendering
@@ -77,6 +77,10 @@ Collection pages load the slug list first, then request each entity's
 metadata with `Promise.allSettled`. If one metadata request fails, the other
 entities are still shown and a notice reports the failed count. If the slug
 list request itself fails, the page shows an error state with a retry button.
+The screenshots catalog uses `/shared/minecraft/screenshots/list` and each
+slug's `/shared/minecraft/screenshots/{slug}/yaml`; images are plain `<img>`
+elements pointing at `/shared/minecraft/screenshots/{slug}/png`, which nginx
+serves via `X-Accel-Redirect`, so they are never fetched with `fetch()`.
 The instructions catalog uses `/shared/instructions/list` and each slug's
 `/shared/instructions/{slug}/yaml`. Instruction detail pages fetch metadata
 and `/shared/instructions/{slug}/markdown`, then render the Markdown body as

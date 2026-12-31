@@ -13,6 +13,7 @@ import { createInstructionsPage } from "./pages/instructions";
 import { createMapDetailPage } from "./pages/mapDetail";
 import { createMapsPage } from "./pages/maps";
 import { createNotFoundPage } from "./pages/notFound";
+import { createScreenshotsPage } from "./pages/screenshots";
 import { createServersPage } from "./pages/servers";
 import { createWorldDetailPage } from "./pages/worldDetail";
 import { createWorldsPage } from "./pages/worlds";
@@ -56,6 +57,8 @@ function resolvePage(route: Route): PageHandle {
             return createWorldsPage();
         case "world":
             return createWorldDetailPage(route.slug);
+        case "screenshots":
+            return createScreenshotsPage();
         case "instructions":
             return createInstructionsPage();
         case "instruction":
